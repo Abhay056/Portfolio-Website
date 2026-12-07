@@ -100,7 +100,7 @@ function MatrixBackground() {
     const fontSize = Math.max(14, Math.min(18, width / 80)); // Responsive font size
     const columns = Math.floor(width / fontSize);
     const drops = Array(columns).fill(1);
-    const chars = '01010111111111111111000000000000000000000000000000000101010101010101010010001010101010100101011110001101010001010010010101010010010001010010';
+    const chars = '01';
 
     function draw() {
       ctx.fillStyle = 'rgba(18, 36, 107, 0.18)';
@@ -158,7 +158,7 @@ function MatrixBackground() {
 }
 
 function App() {
-  // Navbar is initially closed for all devices - only show hamburger icon
+  // Compact screens start with the navbar closed; desktop visibility is controlled by CSS.
   const [navOpen, setNavOpen] = useState(false);
   const [showSplash, setShowSplash] = useState(true);
   const [formStatus, setFormStatus] = useState({ message: '', type: '' });
@@ -166,36 +166,31 @@ function App() {
   // Initialize scroll animations
   useScrollAnimation();
 
-  // No auto-resize handler needed since navbar starts closed
-
   return (
     <div className="app-root">
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
       <MatrixBackground />
-      {/* Hamburger menu button - always visible */}
-      <button className="nav-toggle" onClick={() => setNavOpen((v) => !v)} aria-label="Toggle navigation">
+      <button
+        className="nav-toggle"
+        onClick={() => setNavOpen((v) => !v)}
+        aria-label="Toggle navigation"
+        aria-controls="primary-navigation"
+        aria-expanded={navOpen}
+      >
         {navOpen ? <span>&#10005;</span> : <span>&#9776;</span>}
       </button>
       
-      {/* Navbar - only visible when open */}
-      {navOpen && (
-        <>
-          {/* Backdrop overlay */}
-          <div className="navbar-backdrop" onClick={() => setNavOpen(false)}></div>
-          
-          {/* Sidebar navbar */}
-          <div className="vertical-navbar open">
-            <nav className="nav-links">
-              <a href="#about" onClick={() => setNavOpen(false)}>About</a>
-              <a href="#skills" onClick={() => setNavOpen(false)}>Skills</a>
-              <a href="#education" onClick={() => setNavOpen(false)}>Education</a>
-              <a href="#projects" onClick={() => setNavOpen(false)}>Projects</a>
-              <a href="#achievements" onClick={() => setNavOpen(false)}>Achievements</a>
-              <a href="#contact" onClick={() => setNavOpen(false)}>Contact</a>
-            </nav>
-          </div>
-        </>
-      )}
+      {navOpen && <div className="navbar-backdrop" onClick={() => setNavOpen(false)}></div>}
+      <div className={`vertical-navbar${navOpen ? ' open' : ''}`}>
+        <nav className="nav-links" id="primary-navigation">
+          <a href="#about" onClick={() => setNavOpen(false)}>About</a>
+          <a href="#skills" onClick={() => setNavOpen(false)}>Skills</a>
+          <a href="#education" onClick={() => setNavOpen(false)}>Education</a>
+          <a href="#projects" onClick={() => setNavOpen(false)}>Projects</a>
+          <a href="#achievements" onClick={() => setNavOpen(false)}>Achievements</a>
+          <a href="#contact" onClick={() => setNavOpen(false)}>Contact</a>
+        </nav>
+      </div>
       <div className="portfolio-center-wrapper">
         <div className="portfolio-container">
           <header className="header fade-in animate">
@@ -220,14 +215,14 @@ function App() {
                   View Resume
                 </a>
               </div>
-              <p align="justify">I'm a Full Stack Developer who loves building websites and AI solutions that are useful in real world. I work with technologies like Python, React, Next.js, LLMs, RAG, FastAPI and I’m always curious to learn new tools and frameworks. I enjoy solving problems, whether it’s through real-world projects or competitive programming. My aim is to create applications that are efficient, scalable, and make a real difference for people.</p>
+              <p align="justify">I'm a AI & Full Stack Developer who loves building websites and AI solutions that are useful in real world. I work with technologies like Python, React, Next.js, LLMs, RAG, FastAPI, REST API and I’m always curious to learn new tools and frameworks. I enjoy solving complex problems through real-world projects. My aim is to create applications that are efficient, scalable, and make a real difference for people.</p>
 <p align="justify">Feel free to explore my portfolio and reach out to collaborate!</p>
               <div className="social-links fade-in stagger-3">
                 <a href="https://www.linkedin.com/in/abhay-bahuguna" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="scale-in stagger-1">
-                  <img src="https://icongr.am/devicon/linkedin-original.svg?size=128&color=currentColor" alt="LinkedIn"/>
+                  <img src="https://img.icons8.com/?size=100&id=qNUNvR9aEWql&format=png&color=000000" alt="Linkedin"></img>
                 </a>
                 <a href="mailto:abjun504@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail" className="scale-in stagger-2">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 13.065l-11.985-8.065v16h23.97v-16l-11.985 8.065zm11.985-10.065h-23.97l11.985 8.065 11.985-8.065z"/></svg>
+                  <img src="https://img.icons8.com/?size=100&id=P7UIlhbpWzZm&format=png&color=000000" alt="Gmail"></img>
                 </a>
                 <a href="https://github.com/Abhay056" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="scale-in stagger-3">
                   <img src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png" alt="GitHub"/>
@@ -244,20 +239,20 @@ function App() {
             <br/>
             <ul className="skills-list">
               <li><span className="skill-icon scale-in stagger-1"><img src="https://img.icons8.com/?size=128&id=YX03OUiHE3rz&format=png&color=000000" alt="Python" /><span className="skill-tooltip">Python</span></span></li>
-              <li><span className="skill-icon scale-in stagger-2"><img src="https://icongr.am/devicon/c-original.svg?size=128&color=currentColor" alt="C" /><span className="skill-tooltip">C</span></span></li>
-              <li><span className="skill-icon scale-in stagger-3"><img src="https://icongr.am/devicon/cplusplus-original.svg?size=128&color=currentColor" alt="C++" /><span className="skill-tooltip">C++</span></span></li>
+              <li><span className="skill-icon scale-in stagger-2"><img src="https://img.icons8.com/?size=100&id=40670&format=png&color=000000" alt="C" /><span className="skill-tooltip">C</span></span></li>
+              <li><span className="skill-icon scale-in stagger-3"><img src="https://img.icons8.com/?size=100&id=40669&format=png&color=000000" alt="C++" /><span className="skill-tooltip">C++</span></span></li>
               <li><span className="skill-icon scale-in stagger-4"><img src="https://img.icons8.com/?size=128&id=lTKW3iI3wIT0&format=png&color=000000" alt="Java" /><span className="skill-tooltip">Java</span></span></li>
-              <li><span className="skill-icon scale-in stagger-5"><img src="https://icongr.am/devicon/javascript-original.svg?size=128&color=currentColor" alt="JavaScript" /><span className="skill-tooltip">JavaScript</span></span></li>
-              <li><span className="skill-icon scale-in stagger-6"><img src="https://icongr.am/devicon/react-original.svg?size=128&color=currentColor" alt="React" /><span className="skill-tooltip">React.js</span></span></li>
-              <li><span className="skill-icon scale-in stagger-1"><img src="https://icongr.am/devicon/typescript-original.svg?size=128&color=currentColor" alt="TypeScript" /><span className="skill-tooltip">TypeScript</span></span></li>
-              <li><span className="skill-icon scale-in stagger-2"><img src="https://icongr.am/devicon/nodejs-original.svg?size=128&color=currentColor" alt="Node.js" /><span className="skill-tooltip">Node.js</span></span></li>
+              <li><span className="skill-icon scale-in stagger-5"><img src="https://img.icons8.com/?size=100&id=108784&format=png&color=000000" alt="JavaScript" /><span className="skill-tooltip">JavaScript</span></span></li>
+              <li><span className="skill-icon scale-in stagger-6"><img src="https://img.icons8.com/?size=100&id=t5K2CR8feVdX&format=png&color=000000" alt="React" /><span className="skill-tooltip">React.js</span></span></li>
+              <li><span className="skill-icon scale-in stagger-1"><img src="https://img.icons8.com/?size=100&id=uJM6fQYqDaZK&format=png&color=000000" alt="TypeScript" /><span className="skill-tooltip">TypeScript</span></span></li>
+              <li><span className="skill-icon scale-in stagger-2"><img src="https://img.icons8.com/?size=100&id=hsPbhkOH4FMe&format=png&color=000000" alt="Node.js" /><span className="skill-tooltip">Node.js</span></span></li>
               <li><span className="skill-icon scale-in stagger-3"><img src="https://img.icons8.com/?size=128&id=MWiBjkuHeMVq&format=png&color=000000" alt="Next.js" /><span className="skill-tooltip">Next.js</span></span></li>
-              <li><span className="skill-icon scale-in stagger-4"><img src="https://icongr.am/devicon/express-original.svg?size=128&color=currentColor" alt="Express.js" /><span className="skill-tooltip">Express.js</span></span></li>
-              <li><span className="skill-icon scale-in stagger-5"><img src="https://icongr.am/devicon/html5-original.svg?size=128&color=currentColor" alt="HTML5" /><span className="skill-tooltip">HTML5</span></span></li>
-              <li><span className="skill-icon scale-in stagger-6"><img src="https://icongr.am/devicon/css3-original.svg?size=128&color=currentColor" alt="CSS3" /><span className="skill-tooltip">CSS3</span></span></li>
+              <li><span className="skill-icon scale-in stagger-4"><img src="https://img.icons8.com/?size=100&id=2ZOaTclOqD4q&format=png&color=000000" alt="Express.js" /><span className="skill-tooltip">Express.js</span></span></li>
+              <li><span className="skill-icon scale-in stagger-5"><img src="https://img.icons8.com/?size=100&id=owWiEaAJmGKK&format=png&color=000000" alt="HTML5" /><span className="skill-tooltip">HTML5</span></span></li>
+              <li><span className="skill-icon scale-in stagger-6"><img src="https://img.icons8.com/?size=100&id=21278&format=png&color=000000" alt="CSS3" /><span className="skill-tooltip">CSS3</span></span></li>
               <li><span className="skill-icon scale-in stagger-1"><img src="https://img.icons8.com/?size=128&id=WoopfRcDj3RF&format=png&color=000000" alt="Tailwind CSS" /><span className="skill-tooltip">Tailwind CSS</span></span></li>
-              <li><span className="skill-icon scale-in stagger-2"><img src="https://icongr.am/devicon/mongodb-original.svg?size=128&color=currentColor" alt="MongoDB" /><span className="skill-tooltip">MongoDB</span></span></li>
-              <li><span className="skill-icon scale-in stagger-4"><img src="https://icongr.am/devicon/git-original.svg?size=128&color=currentColor" alt="Git" /><span className="skill-tooltip">Git</span></span></li>
+              <li><span className="skill-icon scale-in stagger-2"><img src="https://img.icons8.com/?size=100&id=bosfpvRzNOG8&format=png&color=000000" alt="MongoDB" /><span className="skill-tooltip">MongoDB</span></span></li>
+              <li><span className="skill-icon scale-in stagger-4"><img src="https://img.icons8.com/?size=100&id=20906&format=png&color=000000" alt="Git" /><span className="skill-tooltip">Git</span></span></li>
               <li><span className="skill-icon scale-in stagger-5"><img src="https://img.icons8.com/?size=128&id=39858&format=png&color=000000" alt="MySQL" /><span className="skill-tooltip">MySQL</span></span></li>
             </ul>
           </section>
